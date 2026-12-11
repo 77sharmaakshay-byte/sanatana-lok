@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex,noai,noimageai">
+<meta name="copyright" content="© सनातन-लोक — सर्वाधिकार सुरक्षित">
+<title>सनातन-लोक — वंश और काल का त्रि-आयामी मानचित्र</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080f;--panel:rgba(14,16,28,.93);--line:rgba(255,255,255,.1);--ink:#ece6d6;--dim:#9a93a8;--gold:#e7b85a;--rose:#e58a9a;--sky:#8fb8ff;--green:#7fd1a8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Noto Sans Devanagari",system-ui,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+header{position:fixed;top:12px;left:16px;right:16px;display:flex;gap:10px;align-items:center;pointer-events:none;z-index:6;flex-wrap:wrap}
+header>*{pointer-events:auto}
+.brand{font-family:"Tiro Devanagari Hindi",serif;font-size:26px;line-height:1;color:var(--gold);cursor:pointer;margin-right:8px}
+nav{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+nav button{background:none;border:0;border-radius:999px;padding:6px 13px;font-size:13px;cursor:pointer}
+nav button:hover{background:rgba(255,255,255,.07)}
+nav button.on{background:var(--gold);color:#1a1405}
+.search{position:relative;margin-left:auto}
+.search input{width:240px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;outline:none}
+.search input:focus{border-color:var(--gold)}
+.sugg{position:absolute;top:42px;right:0;width:300px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:none}
+.sugg div{padding:8px 14px;cursor:pointer;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.sugg div:hover,.sugg div.on{background:rgba(231,184,90,.14)}
+.sugg i{color:var(--dim);font-size:12px}
+#decks{position:fixed;left:16px;top:66px;bottom:120px;display:flex;flex-direction:column;gap:2px;z-index:3;width:250px;overflow-y:auto;scrollbar-width:thin}
+#decks h4{margin:10px 6px 4px;font-size:11px;color:var(--dim);font-weight:600;letter-spacing:.05em}
+.tg{display:flex;flex-wrap:wrap;gap:4px;padding:0 4px}
+.tg button{font-size:12px;border:1px solid var(--line);background:rgba(14,16,28,.7);border-radius:999px;padding:3px 10px;cursor:pointer}
+.tg button.on{color:#1a1405;border-color:transparent}
+.tg button:hover{border-color:var(--gold)}
+.chip{display:flex;align-items:center;gap:8px;font-size:13px;padding:3px 6px;border-radius:8px}
+.chip:hover{background:rgba(255,255,255,.06)}
+.chip.off{opacity:.35}
+.chip .dot{width:12px;height:12px;border-radius:50%;flex:none;cursor:pointer;border:0;padding:0}
+.chip .nm{background:none;border:0;padding:0;cursor:pointer;text-align:left;font-size:13px}
+.chip .nm:hover{color:var(--gold)}
+.chip em{font-style:normal;color:var(--dim);font-size:11px;margin-left:auto}
+.hint{font-size:10px;color:var(--dim);padding:4px 6px}
+#time{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:3;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px 14px 7px;display:flex;flex-direction:column;gap:6px;max-width:min(720px,calc(100vw - 32px))}
+#time .lbl{font-size:11px;color:var(--dim);display:flex;justify-content:space-between;gap:20px}
+#trow{display:flex;gap:10px;align-items:center}
+#play{width:34px;height:34px;border-radius:50%;border:0;background:var(--gold);color:#1a1405;cursor:pointer;font-size:14px;flex:none}
+#tm{flex:1;min-width:260px;accent-color:#e7b85a}
+#tlab{font-size:12px;min-width:150px;text-align:right}
+.gen{flex:1;min-width:54px;cursor:pointer;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:3px}
+.gen .bar{width:100%;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--gold),rgba(231,184,90,.25));opacity:.5;transition:opacity .2s}
+.gen:hover .bar,.gen.on .bar{opacity:1}
+.gen span{font-size:12px}.gen small{font-size:10px;color:var(--dim);white-space:nowrap;max-width:86px;overflow:hidden;text-overflow:ellipsis}
+#lensbar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:3;background:var(--panel);border:1px solid var(--gold);border-radius:999px;padding:8px 8px 8px 18px;display:none;align-items:center;gap:12px;font-size:14px}
+#lensbar button{background:var(--gold);color:#1a1405;border:0;border-radius:999px;padding:5px 14px;cursor:pointer;font-size:13px}
+#tools{position:fixed;right:16px;bottom:16px;z-index:5;display:flex;flex-direction:column;gap:5px;transition:right .35s}
+body.cardopen #tools{right:calc(min(520px,100vw) + 14px)}
+body.cardopen #lensbar,body.cardopen #time{left:16px;transform:none;max-width:calc(100vw - min(520px,100vw) - 90px)}
+body.cardopen #time .lbl span:first-child{display:none}
+#tlab{white-space:nowrap}
+@media (max-width:1150px){body.cardopen #decks,body.cardopen #help{display:none}}
+#lensbar{white-space:nowrap}#lenstxt{overflow:hidden;text-overflow:ellipsis}
+#tools button{width:38px;height:38px;border-radius:50%;background:var(--panel);border:1px solid var(--line);cursor:pointer;font-size:15px}
+#tools button:hover{border-color:var(--gold)}#tools button.on{background:var(--gold);color:#1a1405}
+#card{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);background:var(--panel);backdrop-filter:blur(10px);border-left:1px solid var(--line);z-index:7;transform:translateX(102%);transition:transform .35s ease;overflow-y:auto;padding:22px 26px 80px}
+#card.open{transform:none}
+.x{float:right;background:rgba(255,255,255,.08);border:0;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:18px}
+#card .x{position:sticky;top:0}
+.deckname{font-size:12px;color:var(--dim);display:flex;align-items:center;gap:6px}.deckname .dot{width:8px;height:8px;border-radius:50%}
+h1.nm{font-family:"Tiro Devanagari Hindi",serif;font-weight:400;font-size:40px;margin:10px 0 0;color:var(--gold)}
+.iast{color:var(--dim);font-style:italic}.intro{font-family:"Tiro Devanagari Hindi",serif;font-size:17px;line-height:1.6;margin:12px 0 0;border-left:2px solid var(--gold);padding-left:12px}
+.rel .nt{display:block;font-size:12px;color:var(--dim)}
+.grp{font-size:11px;color:var(--gold);margin:14px 0 2px;letter-spacing:.04em}
+.more{background:none;border:0;color:var(--gold);cursor:pointer;font-size:12px;padding:6px 0}.alias{font-size:13px;color:var(--dim);margin-top:8px}
+.meta,.acts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.pill{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.acts button{font-size:13px;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:6px 13px;cursor:pointer}
+.acts button:hover{border-color:var(--gold);color:var(--gold)}
+.acts button.pri{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+.sec{margin-top:20px}.sec h3{font-size:12px;letter-spacing:.06em;color:var(--dim);font-weight:600;margin:0 0 8px}
+.rel{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rel .k{color:var(--dim);width:60px;flex:none;font-size:12px}
+a[data-go]{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--gold);cursor:pointer}a[data-go]:hover{color:var(--gold)}
+.rel .src{margin-left:auto;color:var(--dim);font-size:11px;text-align:right}
+.kids{display:flex;flex-wrap:wrap;gap:6px}.kids a{font-size:13px;border:1px solid var(--line)!important;border-radius:999px;padding:2px 10px}
+.chap h2{font-family:"Tiro Devanagari Hindi",serif;font-weight:400;font-size:20px;margin:18px 0 6px}
+.chap p{font-size:15px;line-height:1.75;margin:0 0 10px;color:#ddd6c6}
+details.box{border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;margin:8px 0;background:rgba(255,255,255,.02)}
+details.box.seekh{border-left-color:var(--green)}details.box.shloka{border-left-color:var(--sky)}
+details.box summary{cursor:pointer;padding:9px 12px;font-size:14px;list-style:none}details.box summary::-webkit-details-marker{display:none}
+b.kind{color:var(--gold);font-weight:600;margin-right:6px}.seekh b.kind{color:var(--green)}.shloka b.kind{color:var(--sky)}
+details.box .body{padding:2px 14px 8px}
+.note{font-size:13px;color:var(--dim);line-height:1.7}
+#tip{position:fixed;pointer-events:none;z-index:8;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:13px;display:none}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:20;background:var(--gold);color:#1a1405;border-radius:999px;padding:7px 18px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none}
+/* left panels: connect + journey */
+.lp{position:fixed;left:16px;top:66px;width:340px;max-width:calc(100vw - 32px);max-height:calc(100vh - 90px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;z-index:5;display:none}
+.lp h2{font-family:"Tiro Devanagari Hindi",serif;font-weight:400;font-size:22px;margin:0 0 4px;color:var(--gold)}
+.lp input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-top:8px;outline:none;font-size:14px}
+.lp input:focus{border-color:var(--gold)}
+.btn{background:var(--gold);color:#1a1405;border:0;border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13px;margin-top:10px}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.step{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer;line-height:1.5}
+.step:hover{color:var(--gold)}.step .num{width:22px;height:22px;border-radius:50%;background:rgba(231,184,90,.2);color:var(--gold);font-size:12px;display:grid;place-items:center;flex:none}
+.step small{display:block;color:var(--dim);font-size:11px}
+.jcard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;cursor:pointer}
+.jcard:hover{border-color:var(--gold)}.jcard b{font-family:"Tiro Devanagari Hindi",serif;font-weight:400;font-size:17px}.jcard small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
+.prog{height:3px;background:var(--line);border-radius:2px;margin:10px 0}.prog i{display:block;height:100%;background:var(--gold);border-radius:2px;transition:width .3s}
+.opt{display:block;width:100%;text-align:left;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-top:7px;cursor:pointer;font-size:14px}
+.opt:hover{border-color:var(--gold)}.opt.ok{background:rgba(127,209,168,.25);border-color:var(--green)}.opt.no{background:rgba(229,138,154,.22);border-color:var(--rose)}
+/* deck grid */
+#grid{position:fixed;inset:0;z-index:5;background:rgba(7,8,15,.96);display:none;overflow:auto;padding:70px 20px 40px}
+#grid .bar{max-width:1100px;margin:0 auto 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#grid input{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:8px 16px;outline:none;width:220px}
+#grid .f{font-size:12px;border:1px solid var(--line);background:none;border-radius:999px;padding:4px 11px;cursor:pointer}#grid .f.on{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+#tiles{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{border:1px solid var(--line);border-top:3px solid;border-radius:10px;padding:12px;cursor:pointer;background:rgba(255,255,255,.02);transition:transform .15s}
+.tile:hover{transform:translateY(-3px);background:rgba(255,255,255,.06)}
+.tile b{font-family:"Tiro Devanagari Hindi",serif;font-weight:400;font-size:20px;display:block}.tile i{font-size:11px;color:var(--dim)}.tile small{display:block;font-size:11px;color:var(--dim);margin-top:6px}
+#loading{position:fixed;inset:0;display:grid;place-items:center;color:var(--gold);z-index:30;background:var(--bg);font-family:"Tiro Devanagari Hindi",serif;font-size:24px;transition:opacity .8s}
+#help{position:fixed;left:16px;bottom:14px;z-index:2;font-size:11px;color:var(--dim);line-height:1.7;max-width:230px}
+@media (max-width:900px){#decks,#help{display:none}.search input{width:150px}.brand{font-size:21px}nav button{padding:5px 9px;font-size:12px}h1.nm{font-size:32px}.gen{min-width:36px}.gen small{display:none}}
+</style>
+</head>
+<body>
+<div id="loading">ॐ · सनातन-लोक खुल रहा है…</div>
+<canvas id="c"></canvas>
+<header>
+  <div class="brand" id="home">सनातन-लोक</div>
+  <nav>
+    <button data-v="lok" class="on">लोक</button>
+    <button data-v="yatra">यात्राएँ</button>
+    <button data-v="patte">पत्ते</button>
+    <button data-v="jod">जोड़ें</button>
+    <button id="surprise" title="कोई भी एक पात्र">✦ चौंकाओ</button>
+  </nav>
+  <div class="search"><input id="q" placeholder="नाम खोजें ( / )" autocomplete="off"><div class="sugg" id="sugg"></div></div>
+</header>
+<div id="decks"></div>
+<div id="help">खींचें — घुमाएँ · स्क्रॉल — पास/दूर · दायाँ-खींचें — सरकाएँ<br>तारा छुएँ — कार्ड · दो बार छुएँ — उसे केन्द्र बनाएँ<br>+ − 0 R D M N · Space — काल चलाएँ · Esc — छोड़ें</div>
+<div id="time"><div class="lbl"><span>काल-रेखा · ▶ दबाइए — सृष्टि से आगे पीढ़ी-दर-पीढ़ी तारे प्रकट होंगे</span><span id="cnt"></span></div><div id="trow"><button id="play" title="चलाएँ / रोकें (Space)">▶</button><input id="tm" type="range" min="0" value="0" step="1"><span id="tlab"></span></div></div>
+<div id="lensbar"><span id="lenstxt"></span><button id="lensoff">डमरू में लौटें</button></div>
+<div id="tools">
+  <button data-t="in" title="पास (+)">+</button><button data-t="out" title="दूर (−)">−</button>
+  <button data-t="all" title="पूरा लोक (0)">⛶</button><button data-t="reset" title="आरम्भ पर (R)">↺</button>
+  <button data-t="names" title="नाम: स्वतः / सब / कोई नहीं (N)">अ</button>
+  <button data-t="rot" class="on" title="घूमना (D)">⟳</button><button data-t="snd" title="ध्वनि (M)">♪</button>
+</div>
+<section class="lp" id="jod">
+  <button class="x" data-close>×</button><h2>दो पात्र जोड़ें</h2>
+  <div class="note">कोई भी दो नाम चुनिए — उनके बीच सम्बन्धों की सबसे छोटी कड़ी, प्रमाण सहित।</div>
+  <input id="ja" list="names" placeholder="पहला पात्र"><input id="jb" list="names" placeholder="दूसरा पात्र">
+  <datalist id="names"></datalist>
+  <button class="btn" id="jgo">कड़ी खोजें</button> <button class="btn ghost" id="jrand">कोई भी दो</button>
+  <div id="jres"></div>
+</section>
+<section class="lp" id="yatra"></section>
+<section id="grid"><div class="bar"><input id="gq" placeholder="पत्तों में खोजें"><span id="gf"></span></div><div id="tiles"></div></section>
+<aside id="card"></aside>
+<div id="tip"></div><div id="toast"></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const __k = Uint8Array.from(atob("YdpstOs+f4L/ZKkg+He" + ["FZYL1iVyPKoO1vJCgLasRmtc="][0]), c => c.charCodeAt(0));
+const __h = s => { let h = 2166136261; for (const c of new TextEncoder().encode(s + "fb39eab6d95a")) h = Math.imul(h ^ c, 16777619) >>> 0; return h.toString(16).padStart(8, '0'); };
+async function __load(u) { const b = new Uint8Array(await (await fetch(u)).arrayBuffer());
+  for (let i = 0; i < b.length; i++) b[i] ^= __k[i % 32] ^ ((i * 131 + (i >> 8)) & 255);
+  return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text()); }
+const U = await __load('d/u.bin'), N = U.nodes, byId = Object.fromEntries(N.map(n => [n.id, n]));
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const key = (a, b) => a < b ? a + '|' + b : b + '|' + a;
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return ((h>>>0)%1000)/1000}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.opacity=0,1800)}
+const hsl = (h, s, l) => '#' + new THREE.Color().setHSL(h, s, l).getHexString();
+const deckColor = {}; U.decks.forEach((d, i) => deckColor[d.id] = d.id ? hsl((i * 0.61803) % 1, .62, .66) : '#9aa3b8');
+const deckTitle = Object.fromEntries(U.decks.map(d => [d.id, d.t]));
+const volNo = d => d ? +d.slice(3) : 0;
+
+/* ---------- relations ---------- */
+// link = [a, b, type, note, cite]; f/m: a is parent of b; s: spouses
+const GROUPS = [
+  {id: 'fam', t: 'परिवार', types: ['f', 'm', 's'], col: '#e7b85a', on: true},
+  {id: 'guru', t: 'गुरु–शिष्य', types: ['गुरु'], col: '#7fd1a8'},
+  {id: 'war', t: 'वध · शत्रु', types: ['वध', 'शत्रु'], col: '#ff6b6b'},
+  {id: 'av', t: 'अवतार · रूप', types: ['अवतार', 'रूप', 'रचना'], col: '#c79bff'},
+  {id: 'bh', t: 'भक्त · सेवक · मित्र', types: ['भक्त', 'सेवक', 'मित्र'], col: '#5ed3e0'},
+  {id: 'boon', t: 'वरदान · शाप', types: ['वरदान'], col: '#ff9e5e'},
+  {id: 'oth', t: 'अन्य जुड़ाव', types: ['अन्य'], col: '#9aa3b8'}];
+const groupOf = {}; GROUPS.forEach(g => g.types.forEach(t => groupOf[t] = g));
+const L = U.links.map(l => ({a: l[0], b: l[1], t: l[2], note: l[3] || '', cite: l[4] || '', g: groupOf[l[2]] || GROUPS[6]}));
+const adj = {}, rels = {}; N.forEach(n => { adj[n.id] = new Set(); rels[n.id] = []; });
+L.forEach(l => { adj[l.a].add(l.b); adj[l.b].add(l.a); rels[l.a].push(l); rels[l.b].push(l); });
+N.forEach(n => n.deg = adj[n.id].size);
+const cleanSrc = s => s ? (s === '!' ? 'श्लोक अभी नहीं मिला' : s.replace(/~$/, '').replace(/\s*\(समीक्षित\)/, '')) : '';
+// how node x sees link l: [group label, sentence from x to other]
+function seen(l, x) { const o = byId[l.a === x.id ? l.b : l.a], fwd = l.a === x.id, t = l.t;
+  if (t === 'f' || t === 'm') return fwd ? [o.g === 'f' ? 'पुत्री' : 'सन्तान', `${x.n} ${o.g === 'f' ? 'की पुत्री' : 'के पुत्र'} <b>${o.n}</b>`] : [t === 'f' ? 'पिता' : 'माता', `${x.n} ${t === 'f' ? 'के पिता' : 'की माता'} <b>${o.n}</b>`];
+  if (t === 's') return [o.g === 'f' ? 'पत्नी' : (o.g === 'm' ? 'पति' : 'जीवन-साथी'), `${x.n} ${o.g === 'f' ? 'की पत्नी' : 'के पति'} <b>${o.n}</b>`];
+  const M = {'गुरु': ['शिष्य', 'के शिष्य', 'गुरु', 'के गुरु'], 'वध': ['जिनका वध किया', 'के हाथों मारे गए', 'वध किसने किया', 'का वध करने वाले'], 'शत्रु': ['शत्रु · प्रतिद्वन्द्वी', 'के प्रतिद्वन्द्वी', 'शत्रु · प्रतिद्वन्द्वी', 'के प्रतिद्वन्द्वी'],
+    'अवतार': ['किसके अवतार', 'जिनके अवतार हैं, वे', 'अवतार', 'के अवतार'], 'रूप': ['किसके रूप', 'जिनके रूप हैं, वे', 'रूप', 'के रूप'], 'रचना': ['रचना', 'की रचना', 'रचयिता', 'के रचयिता'],
+    'मित्र': ['मित्र · सहयोगी', 'के मित्र', 'मित्र · सहयोगी', 'के मित्र'], 'भक्त': ['आराध्य', 'के आराध्य', 'भक्त', 'के भक्त'], 'सेवक': ['स्वामी', 'के स्वामी', 'सेवक · वाहन · गण', 'के सेवक'],
+    'वरदान': ['वर या शाप दिया', 'से वर/शाप पाने वाले', 'वर या शाप मिला', 'को वर/शाप देने वाले'], 'अन्य': ['जुड़ाव', 'से जुड़े', 'जुड़ाव', 'से जुड़े']}[t] || ['जुड़ाव', 'से जुड़े', 'जुड़ाव', 'से जुड़े'];
+  return fwd ? [M[0], `${x.n} ${M[1]} <b>${o.n}</b>`] : [M[2], `${x.n} ${M[3]} <b>${o.n}</b>`]; }
+function linkCite(l) { if (l.t === 'f') return cleanSrc(byId[l.b].cites.father); if (l.t === 'm') return cleanSrc(byId[l.b].cites.mother);
+  if (l.t === 's') return cleanSrc(byId[l.a].cites['spouse:' + l.b] || byId[l.b].cites['spouse:' + l.a]); return l.cite; }
+const linkBetween = (a, b) => rels[a].find(l => l.a === b || l.b === b);
+function bfs(from) { const d = {[from]: 0}, prev = {}, q = [from]; for (let i = 0; i < q.length; i++) { const x = q[i]; for (const y of adj[x]) if (!(y in d)) { d[y] = d[x] + 1; prev[y] = x; q.push(y); } } return {d, prev}; }
+function shortest(a, b) { const {d, prev} = bfs(a); if (!(b in d)) return null; const p = [b]; while (p[0] !== a) p.unshift(prev[p[0]]); return p; }
+function lineage(id) { const up = new Set(), down = new Set();
+  const goUp = x => { const n = byId[x]; [n.f, n.m].forEach(p => { if (p && !up.has(p)) { up.add(p); goUp(p); } }); };
+  const st = [id]; while (st.length) { for (const k of byId[st.pop()].kids) if (!down.has(k)) { down.add(k); st.push(k); } }
+  goUp(id); return {up, down}; }
+const chain = id => { const a = [id]; let x = byId[id]; while ((x.f || x.m) && a.length < 80) { x = byId[x.f || x.m]; a.unshift(x.id); } return a; };
+
+/* ---------- the tower: y = generation, crown = the Supreme ---------- */
+const maxGen = Math.max(...N.map(n => n.gen)), GAP = 9, TOP = maxGen * GAP / 2;
+let QF = null;   // generation -> share of all people born before it; set once every generation is known
+const qOf = g => QF ? QF[Math.max(0, Math.min(maxGen, Math.round(g)))] + (g - Math.round(g)) * 0 : g / maxGen, genY = g => TOP - qOf(g) * TOP * 2;
+const findName = (...names) => { for (const nm of names) { const n = N.find(x => x.n === nm); if (n) return n; } return null; };
+const CROWN = [findName('ब्रह्मा'), findName('विष्णु'), findName('शिव'), findName('आदिशक्ति', 'आदि शक्ति', 'दुर्गा', 'पार्वती')].filter(Boolean);
+CROWN.forEach(n => n.crown = true);
+// people outside any family line borrow the generation of whoever they are tied to
+{ const anchored = n => n.f || n.m || n.kids.length || n.gen > 0, g = {}, q = [];
+  N.forEach(n => { if (anchored(n)) { g[n.id] = n.gen; q.push(n.id); } });
+  for (let i = 0; i < q.length; i++) for (const y of adj[q[i]]) if (!(y in g)) { g[y] = g[q[i]]; q.push(y); }
+  N.forEach(n => { n.loose = !anchored(n); n.gen = n.id in g ? g[n.id] : Math.min(maxGen, Math.round(maxGen * (.5 + volNo(n.d) / 80))); }); }
+{ const c = new Array(maxGen + 1).fill(0); N.forEach(n => c[n.gen]++); const tot = N.length; let run = 0; QF = c.map(x => { const q = (run + x / 2) / tot; run += x; return q; });
+  // stretch so generation 0 sits on the top skin and the last on the bottom skin
+  const lo = QF[0], hi = QF[maxGen]; QF = QF.map(q => (q - lo) / (hi - lo)); }
+const deckAngle = {}; U.decks.forEach((d, i) => deckAngle[d.id] = i / U.decks.length * Math.PI * 2);
+const cmean = arr => Math.atan2(arr.reduce((s, a) => s + Math.sin(a), 0), arr.reduce((s, a) => s + Math.cos(a), 0));
+const norm = a => (a % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI), ang = {};
+for (let g = 0; g <= maxGen; g++) {
+  const ring = N.filter(n => n.gen === g && !n.loose && !n.crown);
+  ring.forEach(n => { const ps = [n.f, n.m].filter(p => p && ang[p] !== undefined).map(p => ang[p]); n._t = ps.length ? cmean(ps) + (hash(n.id) - .5) * .12 : deckAngle[n.d] + (hash(n.id) - .5) * .4; });
+  ring.sort((a, b) => norm(a._t) - norm(b._t));
+  const gap = Math.min(2 * Math.PI / Math.max(ring.length, 1) * .9, .11); let prev = -Infinity;
+  ring.forEach((n, i) => { let a = norm(n._t); if (a < prev + gap) a = prev + gap; ang[n.id] = a; prev = a; n._ri = i; });
+}
+const R = g => 14 + 118 * Math.pow(Math.min(1, Math.abs(qOf(g) - .5) * 2), 1.15), MID = QF.findIndex(q => q >= .5);
+N.forEach((n, i) => { let r, a, y = genY(n.gen);
+  if (n.crown) { const k = CROWN.indexOf(n); a = k / CROWN.length * Math.PI * 2 + .6; r = 22; y = TOP + 58; }
+  else if (n.loose) { a = deckAngle[n.d] + (hash(n.id) - .5) * (Math.PI * 2 / U.decks.length) * 1.6; r = R(n.gen) * (1.08 + hash(n.id + 'r') * .3) + 8; y += (hash(n.id + 'y') - .5) * GAP * 1.6; }
+  else { a = ang[n.id]; r = R(n.gen) * (.62 + (n._ri % 3) * .13 + hash(n.id + 'r') * .08) + 3; }
+  n.home = new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r); n.pos = n.home.clone(); n.from = n.home.clone(); n.target = n.home.clone();
+  n.idx = i; n.size = n.crown ? 26 : 5 + Math.sqrt(n.deg) * 2.3; });
+
+/* ---------- scene ---------- */
+const canvas = $('#c'), renderer = new THREE.WebGLRenderer({canvas, antialias: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(55, 1, .5, 9000);
+const HOME = new THREE.Vector3(0, 40, TOP * 2 + 330), HOMET = new THREE.Vector3(0, 0, 0), ORIGIN = new THREE.Vector3();
+camera.position.set(0, TOP + 900, 2600);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = .08; controls.autoRotate = true; controls.autoRotateSpeed = .3; controls.minDistance = 12; controls.maxDistance = 2600; controls.target.copy(HOMET);
+{ const g = new THREE.BufferGeometry(), M = 3500, p = new Float32Array(M * 3);
+  for (let i = 0; i < M; i++) { const v = new THREE.Vector3().randomDirection().multiplyScalar(900 + Math.random() * 2600); p.set([v.x, v.y, v.z], i * 3); }
+  g.setAttribute('position', new THREE.BufferAttribute(p, 3)); scene.add(new THREE.Points(g, new THREE.PointsMaterial({color: 0x7f7b96, size: 2.2}))); }
+function textSprite(text, {size = 40, color = '#fff'} = {}) {
+  const c = document.createElement('canvas'), x = c.getContext('2d'), font = `${size}px "Noto Sans Devanagari","Kohinoor Devanagari",sans-serif`;
+  x.font = font; const w = Math.ceil(x.measureText(text).width) + 16; c.width = w; c.height = size * 1.6;
+  x.font = font; x.fillStyle = color; x.textBaseline = 'middle'; x.shadowColor = 'rgba(0,0,0,.95)'; x.shadowBlur = 8; x.fillText(text, 8, c.height / 2);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({map: t, transparent: true, depthWrite: false, depthTest: false})); s.scale.set(w / 18, c.height / 18, 1); return s; }
+const pillar = new THREE.Group(); scene.add(pillar);
+const gold = o => new THREE.LineBasicMaterial({color: 0xe7b85a, transparent: true, opacity: o, depthWrite: false});
+const ring = (y, r, o, seg = 128) => { const p = []; for (let i = 0; i <= seg; i++) { const a = i / seg * Math.PI * 2; p.push(new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r)); } return new THREE.Line(new THREE.BufferGeometry().setFromPoints(p), gold(o)); };
+const yTop = genY(0) + 6, yBot = genY(maxGen) - 6, RH = R(0) * 1.42 + 14, yMid = genY(MID);
+// drum heads: rim, faint skin, and a laced rim
+[yTop, yBot].forEach(y => { pillar.add(ring(y, RH, .55)); pillar.add(ring(y + (y > 0 ? 3 : -3), RH, .3));
+  const skin = new THREE.Mesh(new THREE.CircleGeometry(RH, 96), new THREE.MeshBasicMaterial({color: 0xe7b85a, transparent: true, opacity: .045, side: THREE.DoubleSide, depthWrite: false}));
+  skin.rotation.x = -Math.PI / 2; skin.position.y = y; pillar.add(skin); });
+// the two cones: meridians from each rim down to the waist, and the criss-cross lacing between the heads
+const WR = 10;
+for (let i = 0; i < 36; i++) { const a = i / 36 * Math.PI * 2, c = Math.cos(a), s_ = Math.sin(a);
+  const half = (yE, o) => pillar.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(c * RH, yE, s_ * RH), new THREE.Vector3(c * WR, yMid, s_ * WR)]), gold(o)));
+  half(yTop, .13); half(yBot, .13);
+  const a2 = a + Math.PI / 6, c2 = Math.cos(a2), s2 = Math.sin(a2);
+  if (i % 3 === 0) pillar.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(c * RH, yTop, s_ * RH), new THREE.Vector3(c2 * RH, yBot, s2 * RH)]), gold(.05))); }
+// waist band, then the cord with a bead on each side that swings when the damru turns
+pillar.add(ring(yMid + 2, WR + 1.5, .7, 48)); pillar.add(ring(yMid - 2, WR + 1.5, .7, 48));
+const beads = [1, -1].map(side => { const g = new THREE.Group(); g.position.set(0, yMid, 0);
+  const cord = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(side * WR, 0, 0), new THREE.Vector3(side * (WR + 46), -6, 0)]), gold(.6));
+  const bead = new THREE.Mesh(new THREE.SphereGeometry(4.2, 20, 14), new THREE.MeshBasicMaterial({color: 0xffd98a})); bead.position.set(side * (WR + 46), -6, 0);
+  const glow = textSprite('●', {size: 60, color: 'rgba(255,217,138,.35)'}); glow.position.copy(bead.position); glow.scale.multiplyScalar(.8);
+  g.add(cord, bead, glow); g.userData.side = side; pillar.add(g); return g; });
+let lastLab = 1e9;
+for (let g = 0; g <= maxGen; g++) { if (lastLab - genY(g) < 16 && g !== maxGen) continue; lastLab = genY(g); pillar.add(ring(genY(g), R(g) * .5, .1, 64));
+  const s = textSprite(`पीढ़ी ${g}`, {size: 30, color: 'rgba(231,184,90,.7)'}); s.position.set(R(g) * .5 + 6, genY(g) + 2.5, 0); pillar.add(s); }
+{ const s = textSprite('परम', {size: 44, color: 'rgba(231,184,90,.95)'}); s.position.set(0, TOP + 78, 0); pillar.add(s);
+  const t = textSprite('डमरू — ऊपर सृष्टि, बीच में कमर, नीचे कलियुग तक', {size: 26, color: 'rgba(231,184,90,.55)'}); t.position.set(0, yBot - 16, 0); pillar.add(t); }
+
+// stars: one draw call
+const P_pos = new Float32Array(N.length * 3), P_col = new Float32Array(N.length * 3), P_size = new Float32Array(N.length), P_a = new Float32Array(N.length);
+N.forEach((n, i) => { const c = new THREE.Color(n.crown ? '#ffe9b0' : deckColor[n.d]); P_col.set([c.r, c.g, c.b], i * 3); P_size[i] = n.size; P_a[i] = 1; P_pos.set([n.pos.x, n.pos.y, n.pos.z], i * 3); });
+const pg = new THREE.BufferGeometry();
+pg.setAttribute('position', new THREE.BufferAttribute(P_pos, 3)); pg.setAttribute('col', new THREE.BufferAttribute(P_col, 3));
+pg.setAttribute('size', new THREE.BufferAttribute(P_size, 1)); pg.setAttribute('alpha', new THREE.BufferAttribute(P_a, 1));
+const pmat = new THREE.ShaderMaterial({uniforms: {uScale: {value: 1}}, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `attribute vec3 col; attribute float size; attribute float alpha; uniform float uScale; varying vec3 vC; varying float vA;
+    void main(){ vec4 mv = modelViewMatrix * vec4(position,1.); gl_PointSize = max(2., size * uScale / -mv.z); gl_Position = projectionMatrix * mv; vC = col; vA = alpha * clamp(1.4 - (-mv.z) / 1500., .25, 1.); }`,
+  fragmentShader: `varying vec3 vC; varying float vA; void main(){ float r = length(gl_PointCoord - .5) * 2.; if (r > 1.) discard;
+    float core = smoothstep(.36, .24, r), glow = pow(1. - r, 2.6) * .55; gl_FragColor = vec4(mix(vC, vec3(1.), core * .35) * (core + glow), vA); }`});
+const points = new THREE.Points(pg, pmat); points.frustumCulled = false; scene.add(points);
+// links: one draw call, straight segments, brightness carried in vertex colour
+const L_pos = new Float32Array(L.length * 6), L_col = new Float32Array(L.length * 6);
+const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.BufferAttribute(L_pos, 3)); lg.setAttribute('color', new THREE.BufferAttribute(L_col, 3));
+const lines = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false})); lines.frustumCulled = false; scene.add(lines);
+L.forEach((l, i) => { l.i = i; l.c = new THREE.Color(l.t === 'm' ? '#e58a9a' : l.t === 's' ? '#8fb8ff' : l.g.col); });
+function syncPositions() { N.forEach((n, i) => { P_pos[i*3] = n.pos.x; P_pos[i*3+1] = n.pos.y; P_pos[i*3+2] = n.pos.z; });
+  L.forEach((l, i) => { const A = byId[l.a].pos, B = byId[l.b].pos; L_pos.set([A.x, A.y, A.z, B.x, B.y, B.z], i * 6); });
+  pg.attributes.position.needsUpdate = true; lg.attributes.position.needsUpdate = true; }
+syncPositions();
+
+/* ---------- state + look ---------- */
+let hoverId = null, selected = null, path = null, centre = null, nameMode = 0, moveT = 1, tween = null, tMax = maxGen, playing = false, focus = null;
+const hidden = new Set(), showG = Object.fromEntries(GROUPS.map(g => [g.id, !!g.on]));
+function applyLook() {
+  let on = null, linkOn = null;
+  if (path) { const S = new Set(path), E = new Set(path.slice(1).map((x, i) => key(path[i], x))); on = id => S.has(id); linkOn = l => E.has(key(l.a, l.b)); focus = S; }
+  else if (selected) { const Ln = lineage(selected), nb = adj[selected], inL = id => id === selected || Ln.up.has(id) || Ln.down.has(id);
+    on = id => inL(id) || nb.has(id); linkOn = l => (l.a === selected || l.b === selected) || (l.g.id === 'fam' && l.t !== 's' && inL(l.a) && inL(l.b));
+    focus = new Set([selected, ...nb, ...Ln.up, ...[...Ln.down].slice(0, 60)]); }
+  else focus = null;
+  N.forEach((n, i) => { const late = n.gen > tMax && !n.crown; let a = hidden.has(n.d) ? 0 : late ? .03 : on ? (on(n.id) ? 1 : .07) : .92; n._a = a; P_a[i] = a; });
+  L.forEach((l, i) => { const A = byId[l.a], B = byId[l.b]; let v;
+    if (A._a < .05 || B._a < .05) v = 0; else if (on) v = linkOn(l) ? 1 : .012;
+    else if (hoverId && (l.a === hoverId || l.b === hoverId)) v = 1; else v = showG[l.g.id] ? (l.g.id === 'fam' ? .13 : .3) : 0;
+    L_col.set([l.c.r * v, l.c.g * v, l.c.b * v, l.c.r * v, l.c.g * v, l.c.b * v], i * 6); });
+  pg.attributes.alpha.needsUpdate = true; lg.attributes.color.needsUpdate = true; labelTick = 0;
+}
+function setLayout(fn) { N.forEach(n => { n.from.copy(n.pos); n.target.copy(fn(n)); }); moveT = 0; }
+function setCentre(id) { stopPlay(); tMax = maxGen; $('#tm').value = maxGen; centre = id; const {d} = bfs(id), shells = {}; let maxd = 0;
+  N.forEach(n => { const k = n.id in d ? d[n.id] : -1; (shells[k] ||= []).push(n); if (k > maxd) maxd = k; }); const T = {};
+  Object.entries(shells).forEach(([k, arr]) => { k = +k; const rad = k < 0 ? (maxd + 2) * 34 : k * 34; arr.sort((a, b) => a.d.localeCompare(b.d) || a.id.localeCompare(b.id));
+    arr.forEach((n, i) => { if (k === 0) return T[n.id] = new THREE.Vector3(); const y = 1 - (i + .5) / arr.length * 2, rr = Math.sqrt(1 - y * y), th = i * 2.399963 + k; T[n.id] = new THREE.Vector3(Math.cos(th) * rr * rad, y * rad * .8, Math.sin(th) * rr * rad); }); });
+  setLayout(n => T[n.id]); pillar.visible = false; $('#time').style.display = 'none'; $('#lensbar').style.display = 'flex';
+  $('#lenstxt').innerHTML = `केन्द्र में <b style="color:var(--gold)">${esc(byId[id].n)}</b> — बाक़ी सब, जितने सम्बन्ध दूर उतने घेरे बाहर`;
+  $$('#lens button').forEach(b => b.classList.toggle('on', b.dataset.id === id)); applyLook(); goCam(new THREE.Vector3(0, 80, 230), ORIGIN); ping(660); }
+function towerLayout() { if (!centre) return; centre = null; setLayout(n => n.home); pillar.visible = true; $('#time').style.display = ''; $('#lensbar').style.display = 'none'; $$('#lens button').forEach(b => b.classList.remove('on')); goCam(HOME, HOMET); }
+$('#lensoff').onclick = towerLayout;
+function goCam(toP, toT, dur = 1.3) { tween = {t: 0, dur, fromP: camera.position.clone(), toP: toP.clone(), fromT: controls.target.clone(), toT: toT.clone()}; }
+function flyTo(target, dist = 60) { const dir = camera.position.clone().sub(controls.target).normalize(), flat = new THREE.Vector3(target.x, 0, target.z);
+  if (flat.lengthSq() > 1) dir.lerp(flat.normalize().add(new THREE.Vector3(0, .3, 0)).normalize(), .6).normalize(); goCam(target.clone().add(dir.multiplyScalar(dist)), target); }
+function select(id, {fly = true, keepPath = false} = {}) { stopPlay(); const n = byId[id];
+  if (n.gen > tMax) { tMax = maxGen; $('#tm').value = maxGen; tlabel(); }
+  if (!keepPath) path = null; selected = id; applyLook(); openCard(n); if (fly) flyTo(n.target, 40 + n.size * 2);
+  ping(520 + (n.gen % 12) * 30); if (!keepPath && !journey) history.replaceState(null, '', '#/c/' + id); }
+function clearSel() { selected = null; path = null; applyLook(); $('#card').classList.remove('open'); document.body.classList.remove('cardopen'); resize(); if (!journey) history.replaceState(null, '', '#/'); }
+
+/* ---------- pointer: nearest star on screen ---------- */
+const tip = $('#tip'), _v = new THREE.Vector3();
+function pick(ev) { const r = canvas.getBoundingClientRect(), W = r.width, H = r.height, x = ev.clientX - r.left, y = ev.clientY - r.top; let best = null, bs = 1e9;
+  for (const n of N) { if (n._a < .05) continue; _v.copy(n.pos).project(camera); if (_v.z > 1 || _v.z < -1) continue;
+    const d = Math.hypot((_v.x + 1) / 2 * W - x, (1 - _v.y) / 2 * H - y), px = n.size * pmat.uniforms.uScale.value / renderer.getPixelRatio() / Math.max(1, camera.position.distanceTo(n.pos)) * .22, thr = Math.max(9, px);
+    if (d < thr && d / thr < bs) { bs = d / thr; best = n; } } return best; }
+canvas.addEventListener('pointermove', ev => { if (ev.buttons) return; const n = pick(ev), id = n ? n.id : null; canvas.style.cursor = n ? 'pointer' : 'grab';
+  if (id !== hoverId) { hoverId = id; if (!selected && !path) applyLook(); }
+  if (n) { tip.style.display = 'block'; tip.style.left = ev.clientX + 14 + 'px'; tip.style.top = ev.clientY + 10 + 'px'; tip.innerHTML = `<b>${esc(n.n)}</b>${n.k ? ' · ' + esc(n.k) : ''} · ${n.deg} सम्बन्ध${n.in ? '<br><span style="color:var(--dim);font-size:12px">' + esc(n.in) + '</span>' : ''}`; tip.style.maxWidth = '300px'; } else tip.style.display = 'none'; });
+let down = null, lastTap = 0;
+canvas.addEventListener('pointerdown', ev => { down = [ev.clientX, ev.clientY]; tween = null; });
+canvas.addEventListener('pointerup', ev => { if (!down || Math.hypot(ev.clientX - down[0], ev.clientY - down[1]) > 6) return; const n = pick(ev);
+  if (n) { if (selected === n.id && performance.now() - lastTap < 450) setCentre(n.id); else select(n.id); lastTap = performance.now(); } else if (selected || path) clearSel(); });
+
+/* ---------- labels: made only when needed ---------- */
+const TOPN = [...N].sort((a, b) => b.deg - a.deg).slice(0, 600); let shown = new Set(), labelTick = 0;
+function label(n) { if (!n.label) { n.label = textSprite(n.n, {size: 40, color: n.crown ? '#ffe9b0' : '#f3ecdc'}); n.label.scale.multiplyScalar(n.crown ? 1.5 : .5 + Math.min(n.deg, 30) * .016); n.label.renderOrder = 5; scene.add(n.label); } return n.label; }
+function updateLabels() { const want = new Set();
+  if (nameMode !== 2) { const pool = focus ? [...focus].map(id => byId[id]) : TOPN, cap = focus ? 90 : (nameMode === 1 ? 240 : 80), sc = [];
+    for (const n of pool) { if (n._a < .5) continue; const d = camera.position.distanceTo(n.pos); if (!focus && nameMode === 0 && d > 150 + n.deg * 9 && !n.crown) continue; sc.push([d / (1 + n.deg * .3) - (n.crown ? 1e4 : 0), n]); }
+    sc.sort((a, b) => a[0] - b[0]).slice(0, cap).forEach(x => want.add(x[1].id)); }
+  if (hoverId) want.add(hoverId); if (selected) want.add(selected);
+  for (const id of shown) if (!want.has(id)) byId[id].label.visible = false;
+  for (const id of want) label(byId[id]).visible = true; shown = want; }
+
+/* ---------- card ---------- */
+const card = $('#card'), link = id => `<a data-go="${id}">${esc(byId[id].n)}</a>`;
+const ORDER = ['पिता', 'माता', 'पत्नी', 'पति', 'जीवन-साथी', 'सन्तान', 'पुत्री', 'किसके अवतार', 'अवतार', 'किसके रूप', 'रूप', 'गुरु', 'शिष्य', 'आराध्य', 'भक्त', 'स्वामी', 'सेवक · वाहन · गण', 'मित्र · सहयोगी', 'वर या शाप मिला', 'वर या शाप दिया', 'शत्रु · प्रतिद्वन्द्वी', 'जिनका वध किया', 'वध किसने किया', 'रचयिता', 'रचना', 'जुड़ाव'];
+function openCard(n) {
+  const groups = {}; rels[n.id].forEach(l => { const [g] = seen(l, n); (groups[g] ||= []).push(l); });
+  const anc = chain(n.id).slice(0, -1).slice(-14);
+  const gh = Object.keys(groups).sort((a, b) => (ORDER.indexOf(a) + 99) % 99 - (ORDER.indexOf(b) + 99) % 99).map(g => { const arr = groups[g];
+    const row = l => { const o = l.a === n.id ? l.b : l.a, c = linkCite(l); return `<div class="rel"><span>${link(o)}${l.note ? `<span class="nt">${esc(l.note)}</span>` : ''}</span><span class="src">${esc(c)}</span></div>`; };
+    return `<div class="grp">${esc(g)} · ${arr.length}</div>${arr.slice(0, 8).map(row).join('')}${arr.length > 8 ? `<div class="rest" style="display:none">${arr.slice(8).map(row).join('')}</div><button class="more">और ${arr.length - 8} दिखाएँ</button>` : ''}`; }).join('');
+  card.innerHTML = `<button class="x" aria-label="बन्द करें">×</button>
+    <div class="deckname"><span class="dot" style="background:${deckColor[n.d]}"></span>${esc(n.d ? 'खण्ड ' + volNo(n.d) + ' · ' + deckTitle[n.d] : 'अन्य')}</div>
+    <h1 class="nm">${esc(n.n)}</h1><div class="iast">${esc(n.i)}</div>${n.a ? `<div class="alias">अन्य नाम: ${esc(n.a)}</div>` : ''}
+    ${n.in ? `<div class="intro">${esc(n.in)}</div>` : ''}
+    <div class="meta">${n.k ? `<span class="pill">${esc(n.k)}</span>` : ''}${n.crown ? '<span class="pill" style="border-color:var(--gold);color:var(--gold)">परम</span>' : `<span class="pill">पीढ़ी ${n.gen}</span>`}${n.per ? `<span class="pill">${esc(n.per)}</span>` : ''}<span class="pill">${n.deg} सम्बन्ध</span></div>
+    <div class="acts"><button class="pri" data-a="centre">◎ केन्द्र में रखें</button><button data-a="connect">⇄ किसी से जोड़ें</button><button data-a="share">⧉ लिंक</button><button data-a="rand">✦ चौंकाओ</button></div>
+    ${anc.length ? `<div class="sec"><h3>वंश-रेखा</h3><div class="note">${anc.map(link).join(' → ')} → <b>${esc(n.n)}</b></div></div>` : ''}
+    ${gh ? `<div class="sec"><h3>सम्बन्ध और प्रमाण</h3>${gh}</div>` : ''}
+    ${n.var ? `<div class="sec"><h3>भिन्न परम्पराएँ</h3><div class="note">${esc(n.var)}</div></div>` : ''}
+    <div class="sec chap" id="chap">${n.ch ? '<div class="note">ग्रन्थ से अध्याय खुल रहा है…</div>' : '<div class="note">इस पात्र का अपना अध्याय अभी जुड़ा नहीं है।</div>'}</div>`;
+  card.classList.add('open'); document.body.classList.add('cardopen'); card.scrollTop = 0; resize();
+  card.querySelector('.x').onclick = clearSel;
+  card.querySelectorAll('[data-go]').forEach(a => a.onclick = () => select(a.dataset.go));
+  card.querySelectorAll('.more').forEach(b => b.onclick = () => { b.previousElementSibling.style.display = ''; b.remove(); });
+  card.querySelector('[data-a=centre]').onclick = () => setCentre(n.id);
+  card.querySelector('[data-a=connect]').onclick = () => { show('jod'); $('#ja').value = nameKey(n); $('#jb').value = ''; $('#jb').focus(); };
+  card.querySelector('[data-a=share]').onclick = () => { navigator.clipboard?.writeText(location.href).then(() => toast('लिंक कॉपी हो गया'), () => toast(location.href)); };
+  card.querySelector('[data-a=rand]').onclick = surprise;
+  if (n.ch) loadChapter(n.ch).then(parts => { if (selected === n.id) renderChapter(n, parts); }).catch(() => { $('#chap').innerHTML = ''; });
+}
+const __cc = {}; function loadChapter(k) { return __cc[k] ||= __load('d/c/' + __h(k) + '.bin'); }
+function renderChapter(n, parts) { const names = [n.n.replace(/\s*\(.*\)/, ''), ...(n.a ? n.a.split(',') : [])].map(s => s.trim()).filter(Boolean), mine = t => names.some(nm => t.includes(nm));
+  const KIND = {'कथा': ['कथा', ''], 'सीख': ['सीख', 'seekh'], 'मूल श्लोक': ['श्लोक', 'shloka'], 'भिन्न परम्पराएँ': ['भिन्न परम्परा', ''], 'ज्योतिष से सम्बन्ध': ['ज्योतिष', 'shloka']}; let opened = 0;
+  const html = parts.map(p => `<h2>${p.title}</h2>${p.intro}` + p.boxes.map(b => { const [lab, cls] = KIND[b.k] || [b.k, '']; const open = b.k === 'कथा' && mine(b.t) && opened++ < 1;
+    return `<details class="box ${cls}"${open ? ' open' : ''}><summary><b class="kind">${lab}</b>${b.t}</summary><div class="body">${b.h}</div></details>`; }).join('')).join('');
+  const nk = parts.reduce((s, p) => s + p.boxes.filter(b => b.k === 'कथा').length, 0);
+  $('#chap').innerHTML = `<h3>ग्रन्थ से · ${parts.length} भाग · ${nk} कथाएँ</h3>${html}`; }
+function surprise() { const pool = N.filter(n => n.ch && n.deg >= 3 && !hidden.has(n.d)); select(pool[Math.random() * pool.length | 0].id); }
+$('#surprise').onclick = () => { show('lok'); surprise(); };
+
+/* ---------- search ---------- */
+const q = $('#q'), sugg = $('#sugg');
+const fold = s => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/sh/g, 's').replace(/[^a-zऀ-ॿ]/g, '');
+const idx = N.map(n => ({n, k: [n.n, n.i, n.a, n.id].map(fold).join('|')}));
+const find = (t, cap) => { const hits = idx.filter(e => e.k.includes(t)).map(e => e.n); hits.sort((a, b) => (fold(b.n).startsWith(t) || fold(b.i).startsWith(t)) - (fold(a.n).startsWith(t) || fold(a.i).startsWith(t)) || b.deg - a.deg); return hits.slice(0, cap); };
+let sIdx = 0, sRes = [];
+q.addEventListener('input', () => { const t = fold(q.value); sIdx = 0; sRes = t ? find(t, 8) : [];
+  sugg.innerHTML = sRes.map((n, i) => `<div data-id="${n.id}" class="${i === 0 ? 'on' : ''}"><span>${esc(n.n)}</span><i>${esc(n.k || n.i)} · ${n.deg} सम्बन्ध</i></div>`).join('');
+  sugg.style.display = sRes.length ? 'block' : 'none'; sugg.querySelectorAll('div').forEach(d => d.onclick = () => go(d.dataset.id)); });
+q.addEventListener('keydown', e => { e.stopPropagation();
+  if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && sRes.length) { sIdx = (sIdx + (e.key === 'ArrowDown' ? 1 : -1) + sRes.length) % sRes.length; [...sugg.children].forEach((d, i) => d.classList.toggle('on', i === sIdx)); e.preventDefault(); }
+  if (e.key === 'Enter' && sRes[sIdx]) go(sRes[sIdx].id); if (e.key === 'Escape') q.blur(); });
+function go(id) { sugg.style.display = 'none'; q.value = ''; q.blur(); show('lok'); select(id); }
+
+/* ---------- views ---------- */
+let view = 'lok';
+function show(v) { view = v; $$('nav button[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  $('#jod').style.display = v === 'jod' ? 'block' : 'none'; $('#yatra').style.display = v === 'yatra' ? 'block' : 'none'; $('#grid').style.display = v === 'patte' ? 'block' : 'none';
+  $('#decks').style.visibility = (v === 'lok') ? '' : 'hidden'; $('#help').style.visibility = (v === 'lok') ? '' : 'hidden';
+  if (v === 'patte') { clearSel(); renderGrid(); } if (v === 'yatra' && !journey) renderJourneyList(); if (v !== 'yatra' && journey) journey = null; }
+$$('nav button[data-v]').forEach(b => b.onclick = () => show(b.dataset.v));
+$$('[data-close]').forEach(b => b.onclick = () => show('lok'));
+$('#home').onclick = () => { show('lok'); clearSel(); towerLayout(); goCam(HOME, HOMET); };
+
+/* connect two */
+const nameKey = n => `${n.n} · ${n.i || n.id}`, nameMap = {}; N.forEach(n => nameMap[nameKey(n)] = n.id);
+$('#names').innerHTML = [...N].sort((a, b) => b.deg - a.deg).map(n => `<option value="${esc(nameKey(n))}">`).join('');
+const resolve = v => nameMap[v] || (fold(v) ? (find(fold(v), 1)[0] || {}).id : null);
+function stepText(a, b) { const l = linkBetween(a, b); if (!l) return [`<b>${esc(byId[b].n)}</b>`, '']; return [seen(l, byId[a])[1] + (l.note ? ` — ${esc(l.note)}` : ''), linkCite(l)]; }
+function connect(a, b) { const res = $('#jres'); if (!a || !b) { res.innerHTML = '<p class="note">दोनों नाम सूची में से चुनिए।</p>'; return; }
+  const p = shortest(a, b); if (!p) { res.innerHTML = `<p class="note">${esc(byId[a].n)} और ${esc(byId[b].n)} के बीच अभी कोई कड़ी दर्ज नहीं है।</p>`; return; }
+  stopPlay(); tMax = maxGen; $('#tm').value = maxGen; tlabel(); path = p; selected = null; $('#card').classList.remove('open'); document.body.classList.remove('cardopen'); resize(); applyLook();
+  const c = new THREE.Vector3(); p.forEach(id => c.add(byId[id].target)); c.divideScalar(p.length); let rad = 30; p.forEach(id => rad = Math.max(rad, byId[id].target.distanceTo(c)));
+  flyTo(c, rad * 1.9 + 40); history.replaceState(null, '', `#/link/${a}/${b}`); ping(700);
+  res.innerHTML = `<p class="note" style="margin-top:14px"><b style="color:var(--gold)">${p.length - 1} कदम</b> — हर कदम छूकर वह पात्र खोलिए।</p>` +
+    p.map((id, i) => { const [t, c] = i ? stepText(p[i - 1], id) : [`<b>${esc(byId[id].n)}</b>`, '']; return `<div class="step" data-id="${id}"><span class="num">${i + 1}</span><span>${t}${c ? `<small>${esc(c)}</small>` : ''}</span></div>`; }).join('');
+  res.querySelectorAll('.step').forEach(s => s.onclick = () => { const keep = path; select(s.dataset.id, {keepPath: true}); path = keep; applyLook(); }); }
+$('#jgo').onclick = () => connect(resolve($('#ja').value), resolve($('#jb').value));
+$('#jrand').onclick = () => { const big = N.filter(n => n.deg >= 6), a = big[Math.random() * big.length | 0], {d} = bfs(a.id), far = big.filter(n => d[n.id] >= 4), b = (far.length ? far : big)[Math.random() * (far.length || big.length) | 0];
+  $('#ja').value = nameKey(a); $('#jb').value = nameKey(b); connect(a.id, b.id); };
+[$('#ja'), $('#jb')].forEach(i => i.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') $('#jgo').click(); }));
+
+/* journeys */
+const JOURNEYS = [];
+{ const hub = (n, t, sub, pick) => { const stops = [n.id, ...pick.filter(id => id !== n.id)].slice(0, 12); if (stops.length >= 4) JOURNEYS.push({t, sub, hub: n.id, stops}); };
+  const others = (n, types, fwd) => rels[n.id].filter(l => types.includes(l.t) && (fwd == null || (l.a === n.id) === fwd)).map(l => l.a === n.id ? l.b : l.a).sort((a, b) => byId[b].deg - byId[a].deg);
+  const V = findName('विष्णु'), S = findName('शिव'), K = findName('कृष्ण'), R = findName('राम');
+  if (V) hub(V, 'विष्णु के अवतार', 'मत्स्य से कल्कि तक — एक ही तत्त्व के अनेक रूप', others(V, ['अवतार', 'रूप'], false));
+  if (S) hub(S, 'शिव के रूप और परिवार', 'भैरव, वीरभद्र, गण और कैलास का घर', [...others(S, ['रूप', 'अवतार'], false), ...S.sp, ...S.kids]);
+  if (K) hub(K, 'कृष्ण ने किनका वध किया', 'पूतना से कंस तक — व्रज और मथुरा के असुर', others(K, ['वध'], true));
+  if (R) hub(R, 'राम के शत्रु और मित्र', 'वन, किष्किन्धा और लंका के चेहरे', [...others(R, ['मित्र', 'भक्त', 'सेवक']).slice(0, 5), ...others(R, ['वध', 'शत्रु']).slice(0, 6)]);
+  N.filter(n => rels[n.id].filter(l => l.t === 'गुरु' && l.a === n.id).length >= 5).sort((a, b) => b.deg - a.deg).slice(0, 3).forEach(n => hub(n, `${n.n} के शिष्य`, 'एक गुरु, अनेक शिष्य — विद्या की धारा', others(n, ['गुरु'], true)));
+  const seenSig = new Set(); let c = 0;
+  [...N].filter(n => n.gen >= 6 && n.ch && !n.loose).sort((a, b) => b.deg - a.deg).forEach(n => { const ch = chain(n.id), sig = ch[Math.min(3, ch.length - 1)]; if (seenSig.has(sig) || c >= 6 || ch.length < 5) return; seenSig.add(sig); c++;
+    const st = ch.length > 12 ? [ch[0], ...ch.slice(-11)] : ch; JOURNEYS.push({t: `${byId[ch[0]].n} से ${n.n} तक`, sub: `${ch.length} पीढ़ियों की वंश-रेखा`, stops: st}); });
+  N.filter(n => n.kids.length >= 6).sort((a, b) => b.kids.length - a.kids.length).slice(0, 4).forEach(n => hub(n, `${n.n} का परिवार`, `${n.sp.length} जीवन-साथी, ${n.kids.length} सन्तानें`, [...n.sp, ...n.kids])); }
+let journey = null;
+function renderJourneyList() { journey = null; $('#yatra').innerHTML = `<button class="x" data-close>×</button><h2>यात्राएँ</h2><div class="note">छोटी निर्देशित राहें। हर पड़ाव एक पात्र और एक सम्बन्ध; अन्त में छोटी प्रश्नोत्तरी।</div>` +
+  JOURNEYS.map((j, i) => `<div class="jcard" data-i="${i}"><b>${esc(j.t)}</b><small>${esc(j.sub)} · ${j.stops.length} पड़ाव</small></div>`).join('');
+  $('#yatra').querySelector('[data-close]').onclick = () => show('lok'); $$('#yatra .jcard').forEach(c => c.onclick = () => { journey = {j: JOURNEYS[+c.dataset.i], i: 0}; path = null; stepJourney(0); }); }
+function stepJourney(d) { const J = journey; J.i = Math.max(0, Math.min(J.j.stops.length, J.i + d)); if (J.i >= J.j.stops.length) return runQuiz();
+  const cur = byId[J.j.stops[J.i]], prevId = J.i ? (J.j.hub || J.j.stops[J.i - 1]) : null, [txt, cite] = prevId && linkBetween(prevId, cur.id) ? stepText(prevId, cur.id) : ['', ''];
+  $('#yatra').innerHTML = `<button class="x" id="jx">×</button><div class="note">${esc(J.j.t)} · पड़ाव ${J.i + 1} / ${J.j.stops.length}</div><div class="prog"><i style="width:${(J.i + 1) / J.j.stops.length * 100}%"></i></div>
+    <h2>${esc(cur.n)}</h2><div class="note" style="font-size:15px;color:var(--ink)">${txt ? txt + '।' : (cur.in ? esc(cur.in) : 'यात्रा यहीं से आरम्भ होती है।')}</div>${cite ? `<div class="note">प्रमाण: ${esc(cite)}</div>` : ''}
+    ${txt && cur.in ? `<div class="note" style="margin-top:6px">${esc(cur.in)}</div>` : ''}
+    <button class="btn ghost" id="jp">← पीछे</button> <button class="btn" id="jn">${J.i === J.j.stops.length - 1 ? 'प्रश्नोत्तरी →' : 'आगे →'}</button>`;
+  $('#jx').onclick = renderJourneyList; $('#jp').onclick = () => stepJourney(-1); $('#jn').onclick = () => stepJourney(1); select(cur.id); }
+function runQuiz() { const J = journey.j, stops = J.stops.map(id => byId[id]); let qs = [];
+  stops.forEach(n => { if (n.f) qs.push({q: `${n.n} के पिता कौन हैं?`, a: n.f}); if (n.m) qs.push({q: `${n.n} की माता कौन हैं?`, a: n.m});
+    rels[n.id].forEach(l => { if (l.t === 'वध' && l.b === n.id) qs.push({q: `${n.n} का वध किसने किया?`, a: l.a}); if (l.t === 'गुरु' && l.b === n.id) qs.push({q: `${n.n} के गुरु कौन थे?`, a: l.a}); if ((l.t === 'अवतार' || l.t === 'रूप') && l.a === n.id) qs.push({q: `${n.n} किसके ${l.t} माने जाते हैं?`, a: l.b}); }); });
+  qs = shuffle(qs).slice(0, 5).map(Q => { const ans = byId[Q.a], pool = N.filter(x => x.g === ans.g && x.n !== ans.n && x.deg >= 4); return {...Q, opts: shuffle([Q.a, ...shuffle(pool).slice(0, 3).map(x => x.id)])}; });
+  let k = 0, score = 0; clearSel();
+  const ask = () => { if (k >= qs.length) { $('#yatra').innerHTML = `<h2>${score} / ${qs.length}</h2><div class="note" style="font-size:15px;color:var(--ink)">${score === qs.length ? 'पूरे अंक! यह राह अब आपकी हुई।' : 'अच्छा प्रयास — एक बार और चलकर देखिए।'}</div><button class="btn" id="ja2">और यात्राएँ</button>`; $('#ja2').onclick = renderJourneyList; ping(880); return; }
+    const Q = qs[k]; $('#yatra').innerHTML = `<div class="note">प्रश्न ${k + 1} / ${qs.length}</div><h2 style="font-size:20px;margin-top:6px">${esc(Q.q)}</h2>` + Q.opts.map(o => `<button class="opt" data-o="${o}">${esc(byId[o].n)}</button>`).join('');
+    $$('#yatra .opt').forEach(b => b.onclick = () => { if (Q.done) return; Q.done = 1; const ok = b.dataset.o === Q.a; if (ok) score++; b.classList.add(ok ? 'ok' : 'no'); $$('#yatra .opt').find(x => x.dataset.o === Q.a).classList.add('ok'); ping(ok ? 780 : 240); k++; setTimeout(ask, 1100); }); };
+  qs.length ? ask() : renderJourneyList(); }
+
+/* deck grid */
+let gDeck = null;
+function renderGrid() { $('#gf').innerHTML = `<button class="f ${gDeck === null ? 'on' : ''}" data-d="*">सब</button>` + U.decks.map(d => `<button class="f ${gDeck === d.id ? 'on' : ''}" data-d="${d.id}" style="border-color:${deckColor[d.id]}">${d.id ? volNo(d.id) + ' · ' : ''}${esc(d.t.split(/[:(—]/)[0].trim())}</button>`).join('');
+  $$('#gf .f').forEach(b => b.onclick = () => { gDeck = b.dataset.d === '*' ? null : b.dataset.d; renderGrid(); });
+  const t = fold($('#gq').value), all = idx.filter(e => (gDeck === null || e.n.d === gDeck) && (!t || e.k.includes(t))).map(e => e.n).sort((a, b) => b.deg - a.deg), list = all.slice(0, 360);
+  $('#tiles').innerHTML = list.map(n => `<div class="tile" data-id="${n.id}" style="border-top-color:${deckColor[n.d]}"><b>${esc(n.n)}</b><i>${esc(n.k || n.i)}</i><small>${n.deg} सम्बन्ध${n.ch ? ' · कथा' : ''}</small></div>`).join('') + (all.length > list.length ? `<p class="note" style="grid-column:1/-1">${all.length} में से पहले ${list.length} दिख रहे हैं — खोजकर या खण्ड चुनकर छाँटिए।</p>` : '') || '<p class="note">कोई पत्ता नहीं मिला।</p>';
+  $$('#tiles .tile').forEach(x => x.onclick = () => { show('lok'); select(x.dataset.id); }); }
+$('#gq').addEventListener('input', renderGrid); $('#gq').addEventListener('keydown', e => e.stopPropagation());
+
+/* left panel: relation filters, sampradaya lenses, khands */
+const decksEl = $('#decks');
+decksEl.innerHTML = '<h4>कौन-से सम्बन्ध दिखें</h4><div class="tg" id="relf"></div><h4>सम्प्रदाय-दृष्टि — किसे केन्द्र मानें</h4><div class="tg" id="lens"></div><h4>खण्ड · नाम — वहाँ उड़ें · बिन्दु — छिपाएँ</h4>';
+GROUPS.forEach(g => { const b = document.createElement('button'); b.textContent = g.t; const paint = () => { b.classList.toggle('on', showG[g.id]); b.style.background = showG[g.id] ? g.col : ''; }; paint();
+  b.onclick = () => { showG[g.id] = !showG[g.id]; paint(); applyLook(); }; $('#relf').appendChild(b); });
+[['शैव', ['शिव']], ['वैष्णव', ['विष्णु']], ['शाक्त', ['दुर्गा', 'पार्वती', 'आदिशक्ति']], ['गाणपत्य', ['गणेश']], ['सौर', ['विवस्वान्', 'सूर्य']], ['कौमार', ['स्कन्द', 'कार्तिकेय']], ['स्मार्त', ['ब्रह्मा']]].forEach(([t, names]) => { const n = findName(...names); if (!n) return;
+  const b = document.createElement('button'); b.textContent = t; b.dataset.id = n.id; b.title = `${n.n} को केन्द्र में रखें`; b.style.setProperty('--c', '#e7b85a'); b.onclick = () => { if (centre === n.id) towerLayout(); else { b.style.background = ''; setCentre(n.id); } }; $('#lens').appendChild(b); });
+const st = document.createElement('style'); st.textContent = '#lens button.on{background:var(--gold)}'; document.head.appendChild(st);
+U.decks.forEach(d => { const ns = N.filter(n => n.d === d.id); if (!ns.length) return; const row = document.createElement('div'); row.className = 'chip';
+  row.innerHTML = `<button class="dot" style="background:${deckColor[d.id]}" title="दिखाएँ / छिपाएँ"></button><button class="nm">${d.id ? volNo(d.id) + ' · ' : ''}${esc(d.t.split(/[:(—]/)[0].trim())}</button><em>${ns.length}</em>`;
+  row.querySelector('.dot').onclick = () => { hidden.has(d.id) ? hidden.delete(d.id) : hidden.add(d.id); row.classList.toggle('off'); applyLook(); };
+  row.querySelector('.nm').onclick = () => { const c = new THREE.Vector3(); ns.forEach(n => c.add(n.target)); c.divideScalar(ns.length); let rad = 40; ns.forEach(n => rad = Math.max(rad, n.target.distanceTo(c))); flyTo(c, Math.min(rad * 1.3, 420)); };
+  decksEl.appendChild(row); });
+
+/* timeline: slider + play */
+const tm = $('#tm'); tm.max = maxGen; tm.value = maxGen;
+const cum = []; { const c = new Array(maxGen + 1).fill(0); N.forEach(n => c[n.gen]++); let s = 0; c.forEach((x, i) => cum[i] = s += x); }
+function tlabel() { $('#tlab').textContent = tMax >= maxGen ? `सब पीढ़ियाँ · ${N.length} पात्र` : `पीढ़ी ${Math.floor(tMax)} तक · ${cum[Math.floor(tMax)]} पात्र`; }
+tm.addEventListener('input', () => { stopPlay(); tMax = +tm.value; tlabel(); applyLook(); if (!centre) goCam(new THREE.Vector3(camera.position.x, genY(tMax) + 50, camera.position.z), new THREE.Vector3(0, genY(tMax), 0), .5); });
+function stopPlay() { if (!playing) return; playing = false; $('#play').textContent = '▶'; }
+function togglePlay() { if (playing) return stopPlay(); if (centre) towerLayout(); clearSel(); playing = true; $('#play').textContent = '❚❚'; if (tMax >= maxGen) tMax = 0; controls.autoRotate = true; syncTools(); }
+$('#play').onclick = togglePlay; tlabel();
+$('#cnt').textContent = `${N.length} पात्र · ${L.length} सम्बन्ध`;
+
+/* ---------- tools, keys, sound ---------- */
+function zoom(f) { camera.position.copy(controls.target).add(camera.position.clone().sub(controls.target).multiplyScalar(f)); }
+function orbit(dx, dy) { const s = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target)); s.theta += dx; s.phi = Math.min(Math.PI - .1, Math.max(.1, s.phi + dy)); camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(s)); }
+let actx = null, master = null, soundOn = false;
+function toggleSound() { if (!actx) { actx = new (window.AudioContext || window.webkitAudioContext)(); master = actx.createGain(); master.gain.value = 0; master.connect(actx.destination);
+    [68.05, 102.07, 136.1, 204.15].forEach((f, i) => { const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = f; g.gain.value = [.5, .22, .2, .06][i]; o.connect(g).connect(master); o.start(); }); }
+  soundOn = !soundOn; actx.resume(); master.gain.cancelScheduledValues(actx.currentTime); master.gain.linearRampToValueAtTime(soundOn ? .14 : 0, actx.currentTime + .8); }
+function ping(f) { if (!soundOn || !actx) return; const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .7); o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .75); }
+const TOOL = { in: () => zoom(.75), out: () => zoom(1.33), all: () => goCam(centre ? new THREE.Vector3(0, 120, 420) : new THREE.Vector3(0, 80, TOP * 2 + 260), ORIGIN), reset: () => { stopPlay(); tMax = maxGen; tm.value = maxGen; tlabel(); clearSel(); towerLayout(); goCam(HOME, HOMET); },
+  names: () => { nameMode = (nameMode + 1) % 3; labelTick = 0; toast(['नाम: स्वतः', 'नाम: अधिक', 'नाम: कोई नहीं'][nameMode]); }, rot: () => { controls.autoRotate = !controls.autoRotate; }, snd: () => { toggleSound(); } };
+function syncTools() { $('[data-t=rot]').classList.toggle('on', controls.autoRotate); $('[data-t=snd]').classList.toggle('on', soundOn); $('[data-t=names]').classList.toggle('on', nameMode === 1); }
+$$('#tools button').forEach(b => b.onclick = () => { TOOL[b.dataset.t](); syncTools(); });
+addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; const k = e.key;
+  if (k === 'Escape') { if (view !== 'lok' && !journey) show('lok'); else clearSel(); }
+  else if (k === '/' || ((e.metaKey || e.ctrlKey) && k.toLowerCase() === 'k')) { e.preventDefault(); q.focus(); }
+  else if (k === ' ') { e.preventDefault(); togglePlay(); }
+  else if (k === '+' || k === '=') TOOL.in(); else if (k === '-') TOOL.out(); else if (k === '0') TOOL.all();
+  else if (k === 'r' || k === 'R') TOOL.reset(); else if (k === 'd' || k === 'D') TOOL.rot(); else if (k === 'm' || k === 'M') TOOL.snd(); else if (k === 'n' || k === 'N') TOOL.names();
+  else if (k === 'ArrowLeft') journey ? stepJourney(-1) : orbit(-.12, 0); else if (k === 'ArrowRight') journey ? stepJourney(1) : orbit(.12, 0);
+  else if (k === 'ArrowUp') orbit(0, -.08); else if (k === 'ArrowDown') orbit(0, .08); else return; syncTools(); });
+
+/* ---------- loop ---------- */
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
+  if (card.classList.contains('open') && w > 760) camera.setViewOffset(w, h, Math.min(520, w) / 2, 0, w, h); else camera.clearViewOffset(); camera.updateProjectionMatrix();
+  pmat.uniforms.uScale.value = h * renderer.getPixelRatio() * .5 / Math.tan(camera.fov * Math.PI / 360); }
+addEventListener('resize', resize); resize();
+const clock = new THREE.Clock(), ease = t => 1 - Math.pow(1 - t, 3); let frame = 0;
+renderer.setAnimationLoop(() => { const dt = Math.min(clock.getDelta(), .05); frame++;
+  if (tween) { tween.t = Math.min(1, tween.t + dt / tween.dur); const e = ease(tween.t); camera.position.lerpVectors(tween.fromP, tween.toP, e); controls.target.lerpVectors(tween.fromT, tween.toT, e); if (tween.t >= 1) tween = null; }
+  if (moveT < 1) { moveT = Math.min(1, moveT + dt / 1.6); const e = ease(moveT); N.forEach(n => n.pos.lerpVectors(n.from, n.target, e)); syncPositions(); }
+  if (playing) { const before = Math.floor(tMax); tMax = Math.min(maxGen, tMax + dt * 2.2); tm.value = tMax; const y = genY(tMax);
+    controls.target.y += (y - controls.target.y) * .06; camera.position.y += (y + 55 - camera.position.y) * .06;
+    if (Math.floor(tMax) !== before) { tlabel(); applyLook(); ping(300 + Math.floor(tMax) * 9); } if (tMax >= maxGen) { stopPlay(); tlabel(); applyLook(); } }
+  if (labelTick-- <= 0) { updateLabels(); labelTick = 10; }
+  for (const id of shown) { const n = byId[id]; n.label.position.set(n.pos.x, n.pos.y + n.size * .22 + 2.2, n.pos.z); }
+  const tt = clock.elapsedTime; beads.forEach(b => { b.rotation.y = Math.sin(tt * (playing ? 7 : 1.4)) * (playing ? .9 : .35) * b.userData.side; b.rotation.z = Math.sin(tt * 2.1) * .12; });
+  controls.update(); renderer.render(scene, camera); });
+
+/* ---------- start ---------- */
+applyLook();
+const LD = $('#loading'); LD.style.opacity = 0; setTimeout(() => LD.remove(), 900);
+goCam(HOME, HOMET, 3.4);
+function route() { const m = decodeURIComponent(location.hash).match(/^#\/(c|link)\/([^\/]+)(?:\/([^\/]+))?/); if (!m) return;
+  if (m[1] === 'c' && byId[m[2]]) select(m[2]); if (m[1] === 'link' && byId[m[2]] && byId[m[3]]) { show('jod'); $('#ja').value = nameKey(byId[m[2]]); $('#jb').value = nameKey(byId[m[3]]); connect(m[2], m[3]); } }
+setTimeout(route, 3500); addEventListener('hashchange', route);
+</script>
+<div style="position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:5;font-size:11px;color:rgba(231,184,90,.55);pointer-events:none;white-space:nowrap">© सनातन-लोक · सर्वाधिकार सुरक्षित · बिना अनुमति प्रतिलिपि वर्जित</div>
+<script>
+// casual-copy guard: no right-click menu, no copy/cut/drag of text, no Ctrl/Cmd+S/U/P
+['contextmenu','copy','cut','dragstart','selectstart'].forEach(e => document.addEventListener(e, ev => { if (ev.target.closest && ev.target.closest('input')) return; ev.preventDefault(); }));
+document.addEventListener('keydown', ev => { if ((ev.metaKey || ev.ctrlKey) && /^[supa]$/i.test(ev.key) && !(ev.target.tagName === 'INPUT' && /^a$/i.test(ev.key))) ev.preventDefault(); });
+document.documentElement.style.userSelect = 'none'; document.documentElement.style.webkitUserSelect = 'none';
+</script>
+</body>
+</html>
