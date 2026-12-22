@@ -191,9 +191,9 @@ canvas#c{touch-action:none}
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
-const _q=((a,s)=>a.map(b=>(s=(Math.imul(s,1103515245)+12345)>>>0,(b^(s>>>16))&255)))([195,27,104,2,200,64,220,106,232,46,219,195,12,20,45,65,62,233,201,82,97,78,28,105,233,225,52,173,158,16,133,133],2064348574);
+const _q=((a,s)=>a.map(b=>(s=(Math.imul(s,1103515245)+12345)>>>0,(b^(s>>>16))&255)))([31,170,46,188,168,233,116,196,189,165,244,14,32,30,147,218,104,65,39,6,173,53,188,175,230,248,147,4,125,216,120,107],756006676);
 (async()=>{const k=await crypto.subtle.importKey('raw',new Uint8Array(_q),'AES-GCM',false,['decrypt']);_q.fill(0);
-const b=new Uint8Array(await(await fetch('d/a.bin')).arrayBuffer());const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12));
+const b=new Uint8Array(await(await fetch('d/a.bin?6585ede7')).arrayBuffer());const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12));
 const s=await new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
 const u=URL.createObjectURL(new Blob([s],{type:'text/javascript'}));await import(u);URL.revokeObjectURL(u);})();
 </script>
